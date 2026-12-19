@@ -54,11 +54,12 @@ describe("Module Login", function () {
     // Mencetak Response Body
     const data = await response.json();
     console.log(data);
+    expect(data.users).to.be.an("array");
   });
 
 it("Add User Positve", async function () {
     const response = await fetch(
-      "https://belajar-bareng.onrender.com/api/users",
+      "https://belajar-bareng.onrender.com/api/add-user",
       {
         method : "POST",
         headers: {
@@ -72,24 +73,26 @@ it("Add User Positve", async function () {
       }
     );
     //assert bawaan 
-    assert.strictEqual(response.status, 405);
+    assert.strictEqual(response.status, 201);
 
     //modul chai
-    //expect(response.status).to.equal(200);
+    //expect(response.status).to.equal(201);
 
     // Mencetak Response Body
     const data = await response.json();
     console.log(data);
-    expect(data.message).to.eql("Login successful");
+    expect(data.message).to.eql("User successfully added. Hi lintest!");
+    expect(data.username).to.eql("lintest");
+    expect(data.age).to.eql("21");
 
     // Simpan Token
-    token = data.token;
-    console.log(token);
+    //token = data.token;
+    //console.log(token);
   });
 
   it("Add User Negative", async function () {
     const response = await fetch(
-      "https://belajar-bareng.onrender.com/api/users",
+      "https://belajar-bareng.onrender.com/api/add-user",
       {
         method : "POST",
         headers: {
@@ -97,14 +100,15 @@ it("Add User Positve", async function () {
           authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          username: "lintest",
-          age: "21",
+          username: "",
+          age: "",
             }),
         }
     );
 
     //assert bawaan 
-    assert.strictEqual(response.status, 405);
+     assert.notStrictEqual(response.status, 200);
+     
 
     //modul chai
     //expect(response.status).to.equal(200);
@@ -112,11 +116,11 @@ it("Add User Positve", async function () {
     // Mencetak Response Body
     const data = await response.json();
     console.log(data);
-    expect(data.message).to.eql("Login successful");
-
+    expect(data.username).to.eql("");
+    expect(data.age).to.eql("");
     // Simpan Token
-    token = data.token;
-    console.log(token);
+    //token = data.token;
+    //console.log(token);
   });
 
 });
